@@ -20,6 +20,7 @@ package com.epam.deltix.qsrv.hf.tickdb.ui.tbshell;
 import com.epam.deltix.qsrv.hf.tickdb.pub.TickLoader;
 import com.epam.deltix.util.csvx.CSVXReader;
 import com.epam.deltix.util.lang.Util;
+import io.github.pixee.security.ZipSecurity;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -109,7 +110,7 @@ public class SimpleLoader {
             System.out.println ("Loading " + path + " ...");
 
         ZipInputStream      zis =
-                new ZipInputStream (SimpleLoader.class.getClassLoader().getResourceAsStream (path));
+                ZipSecurity.createHardenedInputStream(SimpleLoader.class.getClassLoader().getResourceAsStream (path));
 
         try {
             loadBarsFromZip (zis, loader);
