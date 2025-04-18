@@ -16,6 +16,7 @@
  */
 package com.epam.deltix.izpack;
 
+import io.github.pixee.security.SystemCommand;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -137,7 +138,7 @@ public class RegistryUtils {
         String line;
         StringBuilder builder = new StringBuilder();
         Map<String, String> map = new HashMap<String, String>();
-        Process process = Runtime.getRuntime().exec("reg query \""+getParentKey(hkey)+"\\" + path + "\"");
+        Process process = SystemCommand.runCommand(Runtime.getRuntime(), "reg query \""+getParentKey(hkey)+"\\" + path + "\"");
         BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
         while((line = reader.readLine()) != null) {
             if(!line.contains("REG_"))
