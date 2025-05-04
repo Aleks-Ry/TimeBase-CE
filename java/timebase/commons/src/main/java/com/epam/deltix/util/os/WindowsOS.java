@@ -25,6 +25,7 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 import java.io.*;
 import java.lang.reflect.InvocationTargetException;
+import java.nio.file.Files;
 import java.util.*;
 
 
@@ -180,7 +181,7 @@ public final class WindowsOS {
             String icon) throws IOException
     {
         // create script that will make shortcut
-        File script = File.createTempFile ("shcut", ".vbs");
+        File script = Files.createTempFile("shcut", ".vbs").toFile();
         script.deleteOnExit ();
         FileWriter writer = null;
         try {
@@ -212,8 +213,7 @@ public final class WindowsOS {
     public static String            getHardDiskSerial () {
         StringBuilder result = new StringBuilder();
         try {
-            File file = File.createTempFile ("getHardDiskSerial",
-                                             ".vbs");
+            File file = Files.createTempFile("getHardDiskSerial", ".vbs").toFile();
             file.deleteOnExit ();
             FileWriter fw = new java.io.FileWriter (file);
 
@@ -247,7 +247,7 @@ public final class WindowsOS {
     public static String            getDiskSerialNumber (String drive) {
         String result = "";
         try {
-            File file = File.createTempFile ("getSerialNumber", ".vbs");
+            File file = Files.createTempFile("getSerialNumber", ".vbs").toFile();
             file.deleteOnExit ();
             FileWriter fw = new java.io.FileWriter (file);
 
@@ -276,7 +276,7 @@ public final class WindowsOS {
     public static String            getMBSerialNumber() {
         String result = "";
         try {
-            File file = File.createTempFile("getMBSerialNumber", ".vbs");
+            File file = Files.createTempFile("getMBSerialNumber", ".vbs").toFile();
             file.deleteOnExit();
             FileWriter fw = new java.io.FileWriter(file);
 
@@ -309,7 +309,7 @@ public final class WindowsOS {
     public static String            getSystemUUID() {
         String result = "";
         try {
-            File file = File.createTempFile("getSystemUUID", ".vbs");
+            File file = Files.createTempFile("getSystemUUID", ".vbs").toFile();
             file.deleteOnExit();
             FileWriter fw = new java.io.FileWriter(file);
 
