@@ -20,6 +20,7 @@ import com.epam.deltix.gflog.api.Log;
 import com.epam.deltix.gflog.api.LogFactory;
 import com.epam.deltix.util.io.Home;
 import com.epam.deltix.util.lang.Util;
+import io.github.pixee.security.BoundedLineReader;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -282,7 +283,7 @@ public class WatchdogService {
         do {
             try {
                 System.out.print("\n >");
-                request = con.readLine();
+                request = BoundedLineReader.readLine(con, 5_000_000);
                 if (request == null) break;
                 if (request.compareToIgnoreCase("HELP") == 0)
                     printHelpInfo();

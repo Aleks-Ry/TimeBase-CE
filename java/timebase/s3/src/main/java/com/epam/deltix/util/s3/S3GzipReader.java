@@ -16,6 +16,7 @@
  */
 package com.epam.deltix.util.s3;
 
+import io.github.pixee.security.BoundedLineReader;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -38,7 +39,7 @@ public class S3GzipReader extends S3Reader<String> {
     // returns next json record or null
     @Override
     protected String readNextRecord() throws IOException {
-        return (dataReader != null ? dataReader.readLine() : null);
+        return (dataReader != null ? BoundedLineReader.readLine(dataReader, 5_000_000) : null);
     }
 
     @Override

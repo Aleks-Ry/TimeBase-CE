@@ -27,6 +27,7 @@ import com.epam.deltix.qsrv.hf.tickdb.impl.remotestreams.StreamChangeObserver;
 import com.epam.deltix.thread.affinity.AffinityConfig;
 import com.epam.deltix.thread.affinity.AffinityThreadFactoryBuilder;
 import com.epam.deltix.util.text.SimpleStringCodec;
+import io.github.pixee.security.BoundedLineReader;
 import org.apache.commons.lang3.NotImplementedException;
 import org.apache.commons.lang3.RandomStringUtils;
 
@@ -272,7 +273,7 @@ public class RemoteStreamSyncChecker {
 
     private void scanChangeLog() throws IOException {
         try (InputStream is = changeLogPath.openInput(0); BufferedReader r = new BufferedReader(new InputStreamReader(is))) {
-            String fileUid = r.readLine();
+            String fileUid = BoundedLineReader.readLine(r, 5_000_000);
             if (fileUid == null) {
                 throw new IllegalStateException("Empty change log");
             }
@@ -282,7 +283,7 @@ public class RemoteStreamSyncChecker {
 
             int lineNumber = 0;
             String line;
-            while ((line = r.readLine()) != null) {
+            while ((line = BoundedLineReader.readLine(r, 5_000_000)) != null) {
                 lineNumber ++;
                 if (lineNumber <= lastProcessedChangeLogLine) {
                     // This line already processed

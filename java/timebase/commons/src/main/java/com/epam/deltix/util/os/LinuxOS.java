@@ -20,6 +20,7 @@ import com.epam.deltix.gflog.api.Log;
 import com.epam.deltix.gflog.api.LogFactory;
 import com.epam.deltix.util.concurrent.UncheckedInterruptedException;
 import com.epam.deltix.util.lang.Util;
+import io.github.pixee.security.BoundedLineReader;
 
 import java.awt.*;
 import java.io.BufferedReader;
@@ -48,7 +49,7 @@ public class LinuxOS {
 
             String out = "";
             for (;;) {
-                final String line = rd.readLine ();
+                final String line = BoundedLineReader.readLine(rd, 5_000_000);
 
                 if (line == null)
                     break;
@@ -186,7 +187,7 @@ public class LinuxOS {
             final BufferedReader rd = new BufferedReader (new InputStreamReader (proc.getInputStream ()));
            
             for (; ;) {
-                final String line = rd.readLine ();
+                final String line = BoundedLineReader.readLine(rd, 5_000_000);
 
                 if (line == null)
                     break;

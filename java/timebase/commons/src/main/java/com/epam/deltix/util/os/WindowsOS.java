@@ -22,6 +22,7 @@ import com.epam.deltix.util.lang.Util;
 import com.epam.deltix.util.lang.StringUtils;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import io.github.pixee.security.BoundedLineReader;
 
 import java.io.*;
 import java.lang.reflect.InvocationTargetException;
@@ -223,7 +224,7 @@ public final class WindowsOS {
             Process p = Runtime.getRuntime ().exec ("cscript //NoLogo " + file.getPath ());
             BufferedReader input = new BufferedReader (new InputStreamReader (p.getInputStream ()));
             String line;
-            while ((line = input.readLine ()) != null) {
+            while ((line = BoundedLineReader.readLine(input, 5_000_000)) != null) {
                 result.append("%").append(line);
             }
             input.close ();
@@ -259,7 +260,7 @@ public final class WindowsOS {
             Process p = Runtime.getRuntime ().exec ("cscript //NoLogo " + StringUtils.quote (file.getAbsolutePath ()));
             BufferedReader input = new BufferedReader (new InputStreamReader (p.getInputStream ()));
             String line;
-            while ((line = input.readLine ()) != null) {
+            while ((line = BoundedLineReader.readLine(input, 5_000_000)) != null) {
                 result += line;
             }
             input.close ();
@@ -295,7 +296,7 @@ public final class WindowsOS {
             BufferedReader input = new BufferedReader( new InputStreamReader(p.getInputStream()));
             String line;
             
-            while ((line = input.readLine()) != null) {
+            while ((line = BoundedLineReader.readLine(input, 5_000_000)) != null) {
                 result += line;
             }
             input.close();
@@ -327,7 +328,7 @@ public final class WindowsOS {
             BufferedReader input = new BufferedReader( new InputStreamReader(p.getInputStream()));
             String line;
 
-            while ((line = input.readLine()) != null) {
+            while ((line = BoundedLineReader.readLine(input, 5_000_000)) != null) {
                 result += line;
             }
             input.close();

@@ -24,6 +24,7 @@ import com.epam.deltix.qsrv.dtb.store.pub.TimeRange;
 import com.epam.deltix.util.collections.CharSequenceToIntegerMap;
 import com.epam.deltix.util.collections.generated.IntegerArrayList;
 import com.epam.deltix.util.collections.generated.ObjectArrayList;
+import io.github.pixee.security.BoundedLineReader;
 
 import java.io.*;
 import java.util.Collection;
@@ -401,7 +402,7 @@ public class SymbolRegistryImpl implements SymbolRegistry {
             int             id = 0;
             
             for (;; id++) {
-                String      line = rd.readLine ();
+                String      line = BoundedLineReader.readLine(rd, 5_000_000);
                 
                 if (line == null)
                     break;

@@ -18,6 +18,7 @@ package com.epam.deltix.util;
 
 import com.epam.deltix.util.io.Home;
 import com.epam.deltix.util.lang.Util;
+import io.github.pixee.security.BoundedLineReader;
 import java.io.*;
 import com.epam.deltix.gflog.api.Log;
 import com.epam.deltix.gflog.api.LogFactory;
@@ -78,7 +79,7 @@ public abstract class Version {
                         fr = new FileReader (pfh);
 
                         BufferedReader  bfr = new BufferedReader (fr);
-                        String          h = bfr.readLine ();
+                        String          h = BoundedLineReader.readLine(bfr, 5_000_000);
                         fr.close ();
 
                         sb.append ('+');

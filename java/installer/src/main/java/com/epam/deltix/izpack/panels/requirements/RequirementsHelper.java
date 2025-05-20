@@ -19,6 +19,7 @@ package com.epam.deltix.izpack.panels.requirements;
 import com.izforge.izpack.api.data.InstallData;
 import com.epam.deltix.izpack.RegistryUtils;
 import com.epam.deltix.izpack.Utils;
+import io.github.pixee.security.BoundedLineReader;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -149,7 +150,7 @@ public class RequirementsHelper {
 
             String line;
             String versionWord = "compiler version ";
-            while ((line = input.readLine()) != null) {
+            while ((line = BoundedLineReader.readLine(input, 5_000_000)) != null) {
                 int indexStart = line.indexOf(versionWord);
                 if (indexStart > 0) {
                     indexStart = indexStart + versionWord.length();

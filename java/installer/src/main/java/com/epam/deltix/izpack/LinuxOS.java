@@ -17,6 +17,7 @@
 package com.epam.deltix.izpack;
 
 import com.epam.deltix.izpack.panels.timebase.TimebaseLauncherUtil;
+import io.github.pixee.security.BoundedLineReader;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -129,7 +130,7 @@ public class LinuxOS {
             final BufferedReader rd = new BufferedReader (new InputStreamReader(proc.getInputStream ()));
 
             for (; ;) {
-                final String line = rd.readLine ();
+                final String line = BoundedLineReader.readLine(rd, 5_000_000);
 
                 if (line == null)
                     break;
