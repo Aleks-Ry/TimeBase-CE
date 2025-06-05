@@ -25,6 +25,8 @@ import com.epam.deltix.qsrv.hf.tickdb.http.TBJAXBContext;
 import com.epam.deltix.qsrv.hf.tickdb.pub.StreamOptions;
 import com.epam.deltix.qsrv.testsetup.TickDBCreator;
 import com.epam.deltix.timebase.messages.IdentityKey;
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 
@@ -53,12 +55,12 @@ public class BaseTest {
 
         marshaller = TBJAXBContext.createMarshaller();
         global = UHFJAXBContext.createMarshaller();
-        URL = new URL("http://" + TB_HOST + ":" + runner.getPort() + "/tb/xml");
+        URL = Urls.create("http://" + TB_HOST + ":" + runner.getPort() + "/tb/xml", Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
         //URL = new URL("http://localhost:8011/tb/xml");
     }
 
     public static URL   getPath(String path) throws MalformedURLException {
-        return new URL("http://localhost:" + runner.getPort() + "/" + path);
+        return Urls.create("http://localhost:" + runner.getPort() + "/" + path, Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
     }
 
     public static void         createStream(String key, StreamOptions options) throws JAXBException, IOException {

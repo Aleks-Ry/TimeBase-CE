@@ -29,6 +29,8 @@ import com.epam.deltix.izpack.LinuxOS;
 import com.epam.deltix.izpack.Utils;
 import com.epam.deltix.izpack.WindowsOS;
 import com.epam.deltix.izpack.panels.timebase.TimebasePanel;
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 
 import javax.swing.*;
 import java.awt.*;
@@ -276,9 +278,7 @@ public class WebGatewayPanel extends IzPanel implements ActionListener {
                     try {
                         sleepAwhile(2000);
 
-                        HttpURLConnection connection = (HttpURLConnection) new URL(
-                             getWebGatewaryUrl() + "/ping"
-                        ).openConnection();
+                        HttpURLConnection connection = (HttpURLConnection) Urls.create(getWebGatewaryUrl() + "/ping", Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS).openConnection();
                         connection.setRequestMethod("HEAD");
                         int responseCode = connection.getResponseCode();
                         if (responseCode == 200) {

@@ -17,6 +17,8 @@
 package com.epam.deltix.qsrv.servlet;
 
 import com.epam.deltix.qsrv.QSHome;
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -45,7 +47,7 @@ public class HomeServlet extends HttpServlet {
 
     public static String get(String host, int port) throws IOException {
         URLConnection connection =
-                new URL("http", host, port, "/gethome").openConnection();
+                Urls.create("http", host, port, "/gethome", Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS).openConnection();
         connection.setReadTimeout(5000);
 
         InputStream in = connection.getInputStream();

@@ -28,6 +28,8 @@ import com.epam.deltix.qsrv.hf.tickdb.pub.StreamOptions;
 import com.epam.deltix.qsrv.testsetup.TickDBCreator;
 import com.epam.deltix.util.JUnitCategories;
 import com.epam.deltix.util.io.Home;
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import org.apache.commons.io.FileUtils;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
@@ -87,11 +89,11 @@ public class SecuredBaseTest {
 
         marshaller = TBJAXBContext.createMarshaller();
         global = UHFJAXBContext.createMarshaller();
-        URL = new URL("http://" + TB_HOST + ":" + runner.getPort() + "/tb/xml");
+        URL = Urls.create("http://" + TB_HOST + ":" + runner.getPort() + "/tb/xml", Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
     }
 
     public static URL   getPath(String path) throws MalformedURLException {
-        return new URL("http://localhost:" + runner.getPort() + "/" + path);
+        return Urls.create("http://localhost:" + runner.getPort() + "/" + path, Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
     }
 
     public static void         createStream(String key, StreamOptions options) throws JAXBException, IOException {

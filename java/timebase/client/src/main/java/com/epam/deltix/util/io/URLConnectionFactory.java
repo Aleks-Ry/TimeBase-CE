@@ -17,6 +17,8 @@
 package com.epam.deltix.util.io;
 
 import com.epam.deltix.util.net.NetUtils;
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 
 import javax.net.ssl.HttpsURLConnection;
 import java.io.IOException;
@@ -44,7 +46,7 @@ public class URLConnectionFactory {
             HttpURLConnection http = (HttpURLConnection) connection;
 
             if (http.getResponseCode() == 302) { // redirect
-                URLConnection redirect = create(new URL(http.getHeaderField("Location")));
+                URLConnection redirect = create(Urls.create(http.getHeaderField("Location"), Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS));
                 if (user != null && pass != null)
                     NetUtils.INSTANCE.authorize(redirect, user, pass);
 
@@ -59,7 +61,7 @@ public class URLConnectionFactory {
         Create new URL connection.
      */
     public static URLConnection create(String host, int port, String file, boolean secured) throws IOException {
-        URLConnection connection = new URL(getHttpProtocol(secured), host, port, file).openConnection();
+        URLConnection connection = Urls.create(getHttpProtocol(secured), host, port, file, Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS).openConnection();
         connection.setReadTimeout(5000);
 
         if (connection instanceof HttpsURLConnection)

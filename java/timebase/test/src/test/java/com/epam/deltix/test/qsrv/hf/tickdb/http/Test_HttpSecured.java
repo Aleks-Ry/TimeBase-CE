@@ -36,6 +36,8 @@ import com.epam.deltix.timebase.messages.IdentityKey;
 import com.epam.deltix.util.codec.Base64EncoderEx;
 import com.epam.deltix.util.io.Home;
 import com.epam.deltix.util.lang.Util;
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import org.apache.commons.io.FileUtils;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
@@ -289,7 +291,7 @@ public class Test_HttpSecured {
     private static Object query(String user, String password, XmlRequest request) throws IOException, JAXBException {
         Marshaller m = TBJAXBContext.createMarshaller();
 
-        final URL url = new URL("http://localhost:" + runner.getPort() + "/tb/xml");
+        final URL url = Urls.create("http://localhost:" + runner.getPort() + "/tb/xml", Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
         final HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         if (user != null) {
             String authStr = user + ":" + password;
@@ -316,7 +318,7 @@ public class Test_HttpSecured {
     private InputStream selectQuery(String user, String password, SelectRequest sr) throws IOException, JAXBException {
         Marshaller m = TBJAXBContext.createMarshaller();
 
-        URL url = new URL("http://localhost:" + runner.getPort() + "/tb/xml");
+        URL url = Urls.create("http://localhost:" + runner.getPort() + "/tb/xml", Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
         final HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 
         if (user != null) {
@@ -342,7 +344,7 @@ public class Test_HttpSecured {
     }
 
     private HTTPLoader createLoader(String user, String password, String streamName, RecordClassDescriptor... rcds) throws IOException {
-        final URL url = new URL("http://localhost:" + runner.getPort() + "/tb/bin");
+        final URL url = Urls.create("http://localhost:" + runner.getPort() + "/tb/bin", Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
         final HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         if (user != null) {
             String authStr = user + ":" + password;
