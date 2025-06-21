@@ -124,7 +124,7 @@ public class JsonReport implements Report{
 
     private static void writeAsJson(Map<String, Object> map, Path path) {
         ObjectMapper mapper = new ObjectMapper();
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(path.toFile()))) {
+        try (BufferedWriter writer = Files.newBufferedWriter(path.toFile().toPath())) {
             mapper.writeValue(writer, map);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
