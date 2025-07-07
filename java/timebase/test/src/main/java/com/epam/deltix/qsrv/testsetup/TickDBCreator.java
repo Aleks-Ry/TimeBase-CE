@@ -31,6 +31,7 @@ import com.epam.deltix.util.io.IOUtil;
 import com.epam.deltix.util.lang.Util;
 import com.epam.deltix.util.time.Interval;
 import com.epam.deltix.util.time.Periodicity;
+import io.github.pixee.security.ZipSecurity;
 
 import java.util.zip.*;
 import java.util.TimeZone;
@@ -188,7 +189,7 @@ public class TickDBCreator extends DefaultApplication {
             System.out.println ("Loading " + path + " ...");
 
         ZipInputStream      zis = 
-            new ZipInputStream (TickDBCreator.class.getResourceAsStream (path));
+            ZipSecurity.createHardenedInputStream(TickDBCreator.class.getResourceAsStream (path));
         
         try {
             loadBarsFromZip (zis, loader);

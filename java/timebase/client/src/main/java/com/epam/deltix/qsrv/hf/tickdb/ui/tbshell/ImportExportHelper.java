@@ -38,6 +38,7 @@ import com.epam.deltix.util.lang.Util;
 import com.epam.deltix.util.progress.ConsoleProgressIndicator;
 import com.epam.deltix.util.text.SimpleStringCodec;
 import com.epam.deltix.util.time.Interval;
+import io.github.pixee.security.ZipSecurity;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
@@ -198,7 +199,7 @@ public class ImportExportHelper {
             loadingOptions.writeMode = writeMode;
 
             try (InputStream is = new FileInputStream(src)) {
-                ZipInputStream zis = new ZipInputStream(is);
+                ZipInputStream zis = ZipSecurity.createHardenedInputStream(is);
 
                 ZipEntry entry;
                 while ((entry = zis.getNextEntry()) != null) {
@@ -466,7 +467,7 @@ public class ImportExportHelper {
 
         if (archive.getName().endsWith(".zip")) {
             try (InputStream is = new FileInputStream(archive)) {
-                ZipInputStream zis = new ZipInputStream(is);
+                ZipInputStream zis = ZipSecurity.createHardenedInputStream(is);
 
                 ZipEntry entry = zis.getNextEntry();
                 if (entry == null)

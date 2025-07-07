@@ -18,6 +18,7 @@ package com.epam.deltix.qsrv.hf.tickdb.util;
 
 import com.epam.deltix.util.io.BasicIOUtil;
 import com.epam.deltix.util.lang.Util;
+import io.github.pixee.security.ZipSecurity;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -43,7 +44,7 @@ public class ZIPUtil {
         }
 
         try {
-            ZipInputStream zis = new ZipInputStream(fis);
+            ZipInputStream zis = ZipSecurity.createHardenedInputStream(fis);
 
             for (;;) {
                 ZipEntry zentry = zis.getNextEntry ();
@@ -82,7 +83,7 @@ public class ZIPUtil {
     public static void          extractZipStream (InputStream is, File destDir)
             throws IOException, InterruptedException
     {
-        ZipInputStream zis = new ZipInputStream(is);
+        ZipInputStream zis = ZipSecurity.createHardenedInputStream(is);
         byte []             buffer = new byte [4096];
 
         for (;;) {

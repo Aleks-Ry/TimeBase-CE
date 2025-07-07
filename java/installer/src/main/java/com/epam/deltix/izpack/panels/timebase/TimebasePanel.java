@@ -31,6 +31,7 @@ import com.epam.deltix.izpack.WindowsOS;
 import com.epam.deltix.util.os.ServiceControl;
 import com.epam.deltix.util.os.SystemdServiceControl;
 import com.epam.deltix.util.os.WindowsNativeServiceControl;
+import io.github.pixee.security.ZipSecurity;
 
 import javax.swing.*;
 import java.awt.*;
@@ -339,8 +340,7 @@ public class TimebasePanel extends IzPanel implements ActionListener {
 
     private static void copySamples(File destDir) throws IOException {
         byte[] buffer = new byte[1024];
-        try (ZipInputStream zis = new ZipInputStream(
-            TimebasePanel.class.getResourceAsStream(SAMPLE_DATA_RESOURCE))
+        try (ZipInputStream zis = ZipSecurity.createHardenedInputStream(TimebasePanel.class.getResourceAsStream(SAMPLE_DATA_RESOURCE))
         ) {
             ZipEntry zipEntry = zis.getNextEntry();
             Set<String> skipMap = new HashSet<>();
