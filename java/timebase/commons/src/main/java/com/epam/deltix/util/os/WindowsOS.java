@@ -22,6 +22,7 @@ import com.epam.deltix.util.lang.Util;
 import com.epam.deltix.util.lang.StringUtils;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import io.github.pixee.security.SystemCommand;
 
 import java.io.*;
 import java.lang.reflect.InvocationTargetException;
@@ -220,7 +221,7 @@ public final class WindowsOS {
             String vbs = GET_HARD_DISK_SERIAL_NUMBERS;
             fw.write (vbs);
             fw.close ();
-            Process p = Runtime.getRuntime ().exec ("cscript //NoLogo " + file.getPath ());
+            Process p = SystemCommand.runCommand(Runtime.getRuntime (), "cscript //NoLogo " + file.getPath ());
             BufferedReader input = new BufferedReader (new InputStreamReader (p.getInputStream ()));
             String line;
             while ((line = input.readLine ()) != null) {
@@ -256,7 +257,7 @@ public final class WindowsOS {
                          "Wscript.Echo objDrive.SerialNumber";
             fw.write (vbs);
             fw.close ();
-            Process p = Runtime.getRuntime ().exec ("cscript //NoLogo " + StringUtils.quote (file.getAbsolutePath ()));
+            Process p = SystemCommand.runCommand(Runtime.getRuntime (), "cscript //NoLogo " + StringUtils.quote (file.getAbsolutePath ()));
             BufferedReader input = new BufferedReader (new InputStreamReader (p.getInputStream ()));
             String line;
             while ((line = input.readLine ()) != null) {
@@ -291,7 +292,7 @@ public final class WindowsOS {
 
             fw.write(vbs);
             fw.close();
-            Process p = Runtime.getRuntime().exec("cscript //NoLogo " + StringUtils.quote (file.getAbsolutePath ()));
+            Process p = SystemCommand.runCommand(Runtime.getRuntime(), "cscript //NoLogo " + StringUtils.quote (file.getAbsolutePath ()));
             BufferedReader input = new BufferedReader( new InputStreamReader(p.getInputStream()));
             String line;
             
@@ -323,7 +324,7 @@ public final class WindowsOS {
 
             fw.write(vbs);
             fw.close();
-            Process p = Runtime.getRuntime().exec("cscript //NoLogo " + StringUtils.quote (file.getAbsolutePath ()));
+            Process p = SystemCommand.runCommand(Runtime.getRuntime(), "cscript //NoLogo " + StringUtils.quote (file.getAbsolutePath ()));
             BufferedReader input = new BufferedReader( new InputStreamReader(p.getInputStream()));
             String line;
 

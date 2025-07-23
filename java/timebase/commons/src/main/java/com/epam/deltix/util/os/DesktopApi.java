@@ -17,6 +17,7 @@
 package com.epam.deltix.util.os;
 
 import com.epam.deltix.util.lang.Util;
+import io.github.pixee.security.SystemCommand;
 
 import java.awt.Desktop;
 import java.io.File;
@@ -159,7 +160,7 @@ public class DesktopApi {
         String[] parts = prepareCommand(command, args, file);
 
         try {
-            Process p = Runtime.getRuntime().exec(parts);
+            Process p = SystemCommand.runCommand(Runtime.getRuntime(), parts);
             if (p == null) return false;
 
             try {

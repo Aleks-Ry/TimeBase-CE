@@ -20,6 +20,7 @@ import com.epam.deltix.gflog.api.Log;
 import com.epam.deltix.gflog.api.LogFactory;
 import com.epam.deltix.util.concurrent.UncheckedInterruptedException;
 import com.epam.deltix.util.lang.Util;
+import io.github.pixee.security.SystemCommand;
 
 import java.awt.*;
 import java.io.BufferedReader;
@@ -86,7 +87,7 @@ public class LinuxOS {
 
     public static void startScriptInTerminal(String shell, String title, File script) {
         try {
-            Runtime.getRuntime().exec(paramsForStartScriptInTerminal(shell, title, script));
+            SystemCommand.runCommand(Runtime.getRuntime(), paramsForStartScriptInTerminal(shell, title, script));
         } catch (Throwable x) {
             throw new RuntimeException(x);
         }

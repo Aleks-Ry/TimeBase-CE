@@ -17,6 +17,7 @@
 package com.epam.deltix.izpack;
 
 import com.epam.deltix.izpack.panels.timebase.TimebaseLauncherUtil;
+import io.github.pixee.security.SystemCommand;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -50,7 +51,7 @@ public class LinuxOS {
 
     public static void execLinuxCmd(String shell, String title, File script) {
         try {
-            Runtime.getRuntime().exec(paramsForStartScriptInTerminal(shell, title, script));
+            SystemCommand.runCommand(Runtime.getRuntime(), paramsForStartScriptInTerminal(shell, title, script));
         } catch (Throwable x) {
             throw new RuntimeException(x);
         }
