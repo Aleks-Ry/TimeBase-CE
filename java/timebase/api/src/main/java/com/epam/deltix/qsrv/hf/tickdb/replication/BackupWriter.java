@@ -23,6 +23,7 @@ import com.epam.deltix.util.lang.Util;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 
 /**
@@ -79,7 +80,7 @@ public class BackupWriter {
             boolean startNewFile = false;
 
             if (writer == null) {
-                tmp = File.createTempFile(key, ".tmp.gz", folder);
+                tmp = Files.createTempFile(folder.toPath(), key, ".tmp.gz").toFile();
                 writer = new DXDataWriter(tmp);
                 writer.startBlock(String.valueOf(version), classes);
                 time = Long.MIN_VALUE;
