@@ -27,6 +27,7 @@ import com.epam.deltix.util.collections.generated.*;
 import com.epam.deltix.util.io.*;
 import com.epam.deltix.util.lang.*;
 import java.io.*;
+import java.nio.file.Files;
 import java.util.zip.GZIPOutputStream;
 
 /**
@@ -249,7 +250,7 @@ public class MessageSorter implements Disposable {
             System.out.printf ("MessageSorter: Sorting finished. (%d)\n", num);
         
         if (raf == null) {            
-            tmpFile = File.createTempFile ("qsmsg.sort.", ".tmp", tmpDir);
+            tmpFile = Files.createTempFile(tmpDir.toPath(), "qsmsg.sort.", ".tmp").toFile();
             tmpFile.deleteOnExit ();            
             
             if (DEBUG_VERBOSE)

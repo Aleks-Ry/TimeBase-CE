@@ -26,6 +26,7 @@ import com.epam.deltix.util.io.IOUtil;
 import java.io.*;
 import java.nio.channels.FileChannel;
 import java.nio.file.*;
+import java.nio.file.Files;
 import java.util.Random;
 
 /**
@@ -37,7 +38,7 @@ public class Test_FSync {
 
     public static void main(String[] args) throws IOException {
 
-        String location = args.length == 1 ? args[0] : File.createTempFile("xtemp", Long.toString(System.currentTimeMillis())).getAbsolutePath();
+        String location = args.length == 1 ? args[0] : Files.createTempFile("xtemp", Long.toString(System.currentTimeMillis())).toFile().getAbsolutePath();
 
         File file = new File(location);
         if (file.exists())
